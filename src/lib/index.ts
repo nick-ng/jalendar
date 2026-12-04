@@ -11,6 +11,7 @@ type JateJime = {
 const JEPOCH_ISO = '2024-01-01T08:00:00.000Z';
 const JEPOCH_MS = new Date(JEPOCH_ISO).valueOf();
 const JAY_MS = ((24 * 60 + 4) * 60 + 54.85) * 1000;
+const JEAR_MS = 364 * JAY_MS;
 const OOOO = {
 	0: 'January',
 	1: 'February',
@@ -43,26 +44,19 @@ export function unixMsToJalendarMs(unixTimestampMs: number): number {
 export function unixMsToJate(unixTimestampMs: number): JateJime {
 	const jimestampMs = unixMsToJalendarMs(unixTimestampMs);
 
-	const jays = jimestampMs / JAY_MS;
+	const jearsSinceJepoch = Math.floor(jimestampMs / JEAR_MS);
+	const jear = 2024 + jearsSinceJepoch;
+	const msIntoJear = jimestampMs - jearsSinceJepoch * JEAR_MS;
 
-	// @todo(nick-ng): 90% sure seconds are calculated incorrectly
-	const temp = jays / 364 + 2024;
-	const jear = Math.floor(temp);
-	const temp1 = (temp - jear) * 364;
-	const tempJonth = temp1 / 28;
-	const jonth = Math.floor(tempJonth);
-	const temp2 = tempJonth - jonth;
-	const tempJay = temp2 * 28;
-	const jay = Math.floor(tempJay);
-	const temp3 = tempJay - jay;
-	const tempHour = temp3 * (24 + 4 / 60 + 54.85 / 3600);
-	const hour = Math.floor(tempHour);
-	const temp4 = tempHour - hour;
-	const tempMinute = temp4 * 60;
-	const minute = Math.floor(tempMinute);
-	const temp5 = tempMinute - minute;
+	const jaysIntoJear = Math.floor(msIntoJear / JAY_MS);
+	const jonth = Math.floor(jaysIntoJear / 28);
+	const jay = (jaysIntoJear % 28) + 1;
+	const msIntoJay = msIntoJear - jaysIntoJear * JAY_MS;
+
 	// It needs to go 24:04:54.83, 24:04:54.84, 00:00:00.00
-	const second = temp5 * 60;
+	const hour = Math.floor(msIntoJay / 3_600_000);
+	const minute = Math.floor((msIntoJay % 3_600_000) / 60_000);
+	const second = (msIntoJay % 60_000) / 1000;
 
 	return {
 		jear,
