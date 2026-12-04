@@ -1,6 +1,55 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@custom-variant can-hover (@media (hover: hover));
+@custom-variant cannot-hover (@media (hover: none));
+
+@theme {
+	--container-prose: 65ch;
+	--font-good: 'Comic Sans MS', sans-serif;
+	--spacing-full-1: calc(100% + 0.25rem);
+	--spacing-full-1\.5: calc(100% + 0.375rem);
+	--spacing-full-2: calc(100% + 0.5rem);
+}
+
+@layer base {
+	*,
+	::after,
+	::before,
+	::backdrop,
+	::file-selector-button {
+		border-color: var(--color-gray-200, currentcolor);
+	}
+
+	input::placeholder,
+	textarea::placeholder {
+		color: var(--color-gray-400);
+	}
+
+	button:not(:disabled),
+	[role='button']:not(:disabled) {
+		cursor: pointer;
+	}
+}
+
+@utility odd-rows {
+	@apply odd:bg-gray-700;
+}
+
+@utility even-rows {
+	@apply even:bg-gray-700;
+}
+
+@utility odd-bg {
+	@apply bg-gray-700;
+}
+
+@utility border-default {
+	@apply border border-gray-300;
+}
+
+@utility border-subtle {
+	@apply border border-gray-600;
+}
 
 @layer base {
 	body,
@@ -57,18 +106,6 @@
 		@apply mt-0.5;
 	}
 
-	.odd-rows {
-		@apply odd:bg-gray-700;
-	}
-
-	.even-rows {
-		@apply even:bg-gray-700;
-	}
-
-	.odd-bg {
-		@apply bg-gray-700;
-	}
-
 	button:disabled {
 		@apply cursor-not-allowed opacity-70;
 	}
@@ -76,14 +113,6 @@
 	button,
 	.button-default {
 		@apply rounded border px-2 py-0 border-gray-300 cannot-hover:py-2;
-	}
-
-	.border-default {
-		@apply border border-gray-300;
-	}
-
-	.border-subtle {
-		@apply border border-gray-600;
 	}
 
 	.markdown td,
