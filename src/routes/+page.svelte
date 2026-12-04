@@ -6,13 +6,17 @@
 	$: jateJime = unixMsToJate(timestamp);
 
 	onMount(() => {
+		let timeoutId: ReturnType<typeof setTimeout>;
+
 		const updateTimestamp = () => {
 			timestamp = Date.now();
 
-			setTimeout(updateTimestamp, 41);
+			timeoutId = setTimeout(updateTimestamp, 41);
 		};
 
 		updateTimestamp();
+
+		return () => clearTimeout(timeoutId);
 	});
 </script>
 
