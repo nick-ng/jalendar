@@ -23,7 +23,7 @@
 <div>
 	<div class="py-8">
 		<div class="text-4xl text-center">{formatJate(jateJime)}</div>
-		<div class="text-6xl mt-4 text-center">{formatJime(jateJime)}</div>
+		<div class="text-6xl mt-4 text-center font-mono">{formatJime(jateJime)}</div>
 	</div>
 	<hr />
 	<div class="max-w-prose mx-auto py-8">
